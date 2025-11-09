@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man:Echoes of Gwen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Poppins", system-ui, sans-serif;
+    background: #0c0f19;
+    color: #f0f4ff;
+    overflow: hidden;
+  }
+
+  .slider {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+  }
+
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.65);
+  }
+
+  .caption {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    background: rgba(0,0,0,0.5);
+    padding: 20px 24px;
+    border-radius: 16px;
+    text-align: center;
+    animation: fadeInUp 1.2s ease;
+  }
+
+  .caption h2 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    color: #ff3b5b;
+  }
+
+  .caption p {
+    font-size: 1rem;
+    color: #d0d8ff;
+    line-height: 1.6;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translate(-50%, 20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  .controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    transform: translateY(-50%);
+  }
+
+  .btn {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.3s;
+  }
+
+  .btn:hover {
+    background: rgba(255,255,255,0.3);
+  }
+
+  @media (max-width: 700px) {
+    .caption h2 { font-size: 1.3rem; }
+    .caption p { font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="slider">
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <img src="https://files.catbox.moe/ih2d37.jpeg" alt="Spider-Man watching over the city">
+    <div class="caption">
+      <h2>Echoes of the City//DAMINĪ</h2>
+      <p>
+        The city hums beneath him..a million heartbeats, a thousand cries. the way I cried ehn. 
+        Every rooftop holds a memory, and every wind carries her name.  
+        “Gwen,” he whispers, and the night answers with silence. cuz who wan answer before?
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <img src="https://files.catbox.moe/genv8r.jpeg" alt="Spider-Man staring into the distance">
+    <div class="caption">
+      <h2>The Weight of the Web he couldn't use</h2>
+      <p>
+        They called him a hero. But heroes don’t wake up with empty hands. but no be em fault sha
+        Every thread he spins feels heavier, each swing a confession to the wind..
+        that he couldn’t catch her in time..
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <img src="https://files.catbox.moe/li5tay.jpeg" alt="Spider-Man standing in the rain">
+    <div class="caption">
+      <h2>Rain and Regret..</h2>
+      <p>
+        The rain hides the tears. It always does.  
+        Somewhere between thunder and heartbeat, he swears he can still hear her laugh..
+        All was just a dream.. he couldn't catch her, she's gone. mehnnn
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <img src="https://files.catbox.moe/i2jljk.jpeg" alt="THE MOMENT OF TRUTH">
+    <div class="caption">
+      <h2>The Moment of truth</h2>
+      <p>
+       he started calling.. Gwen.. stay with me... but she don die.. it was really sad.
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide">
+    <img src="https://files.catbox.moe/fys4hi.jpeg" alt="Spider-Man swinging at sunrise">
+    <div class="caption">
+      <h2>Forward</h2>
+      <p>
+        Dawn breaks, painting the skyline gold.  
+        He swings again.. not to forget, but to honor her.  
+        The web stretches ahead, and for the first time in years,  
+        it doesn’t feel like a burden sha. It feels like hope.
+        well that's all... I'm tired. manage this coach.
+      </p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="prev">&#10094;</button>
+    <button class="btn" id="next">&#10095;</button>
+  </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let index = 0;
+
+document.getElementById('next').addEventListener('click', nextSlide);
+document.getElementById('prev').addEventListener('click', prevSlide);
+
+function showSlide(i) {
+  slides.forEach(slide => slide.classList.remove('active'));
+  slides[i].classList.add('active');
+}
+
+function nextSlide() {
+  index = (index + 1) % slides.length;
+  showSlide(index);
+}
+
+function prevSlide() {
+  index = (index - 1 + slides.length) % slides.length;
+  showSlide(index);
+}
+
+// Swipe detection for touch screens
+let startX = 0;
+document.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+document.addEventListener('touchend', e => {
+  const endX = e.changedTouches[0].clientX;
+  if (endX - startX > 50) prevSlide();
+  else if (startX - endX > 50) nextSlide();
+});
+</script>
+
+</body>
+</html>
